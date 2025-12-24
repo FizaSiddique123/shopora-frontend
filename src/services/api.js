@@ -2,7 +2,8 @@ import axios from 'axios';
 
 // Create axios instance with base configuration
 const api = axios.create({
-  baseURL: '/api', // Proxy to backend (configured in vite.config.js)
+  baseURL: 'https://shopora-backend-4ej6.onrender.com/api',
+
   headers: {
     'Content-Type': 'application/json',
   },
@@ -13,11 +14,11 @@ api.interceptors.request.use(
   (config) => {
     // Get token from localStorage (set by authSlice after login)
     const token = localStorage.getItem('accessToken');
-    
+
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
-    
+
     return config;
   },
   (error) => {
@@ -36,10 +37,10 @@ api.interceptors.response.use(
     if (error.response?.status === 401) {
       // Clear invalid token
       localStorage.removeItem('accessToken');
-      
-      
+
+
     }
-    
+
     return Promise.reject(error);
   }
 );
